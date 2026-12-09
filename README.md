@@ -1,17 +1,63 @@
-# flutter_taxi_fare_app
+# 🚕 Taxi Fare Calculator (`flutter_taxi_fare_app`)
 
-A new Flutter project.
+แอปพลิเคชันคำนวณค่าโดยสารแท็กซี่มิเตอร์ พัฒนาด้วย **Flutter** และภาษา **Dart** สำหรับคำนวณค่าโดยสารตามระยะทางแบบอัตราก้าวหน้า (ขั้นบันได) ร่วมกับระยะเวลารถติด พร้อมระบบตรวจสอบความถูกต้องของการกรอกข้อมูล
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## 👨‍💻 ข้อมูลผู้พัฒนา (Developer)
+* **รหัสนักศึกษา:** 6952710001
+* **ชื่อ-นามสกุล:** โกศล คบขุนทด
 
-A few resources to get you started if this is your first Flutter project:
+---
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## 📱 ตัวอย่างหน้าจอแอปพลิเคชัน (Screenshots)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+| 1. หน้าโหลดเข้าแอป (Splash Screen) | 2. หน้าหลัก (Home) |
+| :---: | :---: |
+| <img width="250" alt="localhost_52191_(iPhone 16)" src="https://github.com/user-attachments/assets/9428cbdd-8274-40b2-9823-c178d7d85a6c"/>|<img width="250" alt="localhost_52191_(iPhone 16) (1)" src="https://github.com/user-attachments/assets/a0ffd2ae-693e-453f-adac-09d93db1239c" />
+ |
+
+| 3. การแจ้งเตือนเมื่อกรอกข้อมูลไม่ครบ | 4. ตัวอย่างการคำนวณค่าโดยสาร |
+| :---: | :---: |
+| <img width="250" alt="localhost_52191_(iPhone 16) (2)" src="https://github.com/user-attachments/assets/eb6d13b3-0ed2-4709-8b78-99a4308753fb" />|<img width="250" alt="localhost_52191_(iPhone 16) (3)" src="https://github.com/user-attachments/assets/702f9e05-49aa-4cec-9e52-b4231d5524af" />
+|
+
+---
+
+## ✨ ฟีเจอร์การทำงาน (Features)
+* **Splash Screen:** แสดงโลโก้แอปพลิเคชัน สถานะการโหลด และข้อมูลผู้พัฒนา ก่อนเข้าสู่หน้าหลักอัตโนมัติภายใน 3 วินาที
+* **Progressive Fare Calculation:** คำนวณค่าโดยสารตามระยะทางจริงแบบขั้นบันได และคำนวณค่าเสียเวลากรณีรถติดเพิ่มอัตโนมัติ
+* **Input Validation:** ตรวจสอบข้อมูลก่อนคำนวณ หากผู้ใช้กรอกข้อมูลไม่ครบถ้วนหรือรูปแบบไม่ถูกต้อง จะแสดงแถบแจ้งเตือน (`SnackBar`) สีแดงด้านล่างทันที
+* **Reset Function:** ปุ่ม "ยกเลิก" สำหรับล้างค่าในช่องกรอกข้อมูลทั้งหมดและรีเซ็ตยอดค่าโดยสารกลับเป็น `0.00` บาท
+
+---
+
+## 🧮 เงื่อนไขและอัตราค่าโดยสารแท็กซี่มิเตอร์
+
+### 1. อัตราตามระยะทาง
+| ช่วงระยะทาง | อัตราค่าโดยสาร |
+| :--- | :--- |
+| กิโลเมตรแรก (0 - 1 กม.) | **35.00 บาท** |
+| กิโลเมตรที่ 2 – 10 | กิโลเมตรละ **6.50 บาท** |
+| กิโลเมตรที่ 10 – 20 | กิโลเมตรละ **7.00 บาท** |
+| กิโลเมตรที่ 20 – 40 | กิโลเมตรละ **8.00 บาท** |
+| กิโลเมตรที่ 40 – 60 | กิโลเมตรละ **8.50 บาท** |
+| กิโลเมตรที่ 60 – 80 | กิโลเมตรละ **9.00 บาท** |
+| ระยะทางเกิน 80 กม. ขึ้นไป | กิโลเมตรละ **10.50 บาท** |
+
+### 2. กรณีรถติด
+* คิดค่าเสียเวลานาทีละ **3.00 บาท**
+
+---
+
+## 🛠️ โครงสร้างโปรเจกต์และเครื่องมือที่ใช้
+* **Framework:** Flutter
+* **Language:** Dart
+* **Package:** `google_fonts` (ใช้ฟอนต์ Kanit)
+* **โครงสร้างไฟล์หลัก:**
+  ```text
+  lib/
+  ├── main.dart                     # จุดเริ่มต้นของแอปพลิเคชันและตั้งค่า Theme
+  └── views/
+      ├── splash_screen_ui.dart     # หน้าจอ Splash Screen
+      └── taxi_fare_ui.dart         # หน้าจอหลักและ Logic การคำนวณค่าโดยสาร
